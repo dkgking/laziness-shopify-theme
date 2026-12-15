@@ -1,0 +1,67 @@
+{
+	"name": "Shopify theme",
+	"description": "A Shopify theme from Dawn: colours, fonts, and sections set for your kind of store, previewed live on your own store's products, and published to it with a backup of the theme it replaces.",
+	"image": ".laziness/cover.png",
+	"tags": ["shopify", "theme", "liquid", "store"],
+	"prompts": [
+		"A fashion store with big lookbook photos and a sale banner",
+		"A coffee roaster's store with subscriptions and brewing guides",
+		"A skincare brand with ingredients on every product page",
+		"A furniture store with collections by room",
+		"A bakery taking cake orders for pickup",
+		"A bookshop with staff picks on the home page"
+	],
+	"locale": "en",
+	"setup": {
+		"questions": [
+			{
+				"id": "store",
+				"header": "Store",
+				"question": "Which store is it for? Its .myshopify.com address; leave it empty to connect one later.",
+				"optional": true
+			},
+			{
+				"id": "kind",
+				"header": "Kind of store",
+				"question": "What does the store sell? Type another kind under Other.",
+				"options": [
+					{ "label": "Fashion", "description": "Clothes, shoes, accessories" },
+					{ "label": "Food and drink", "description": "Coffee, bakery, groceries" },
+					{ "label": "Beauty", "description": "Skincare, makeup, fragrance" },
+					{ "label": "Home", "description": "Furniture, decor, kitchen" }
+				]
+			},
+			{
+				"id": "colours",
+				"header": "Colours",
+				"question": "Which colours fit it?",
+				"options": [
+					{ "label": "Warm", "description": "Cream, terracotta, deep brown" },
+					{ "label": "Cool", "description": "White, slate, sea blue" },
+					{ "label": "Dark", "description": "Near black with a bright accent" },
+					{ "label": "Black and white", "description": "Plain, with one accent at most" }
+				]
+			},
+			{
+				"id": "fonts",
+				"header": "Fonts",
+				"question": "Any fonts in mind? Leave it empty to pick ones that fit.",
+				"optional": true
+			}
+		],
+		"instructions": "`store`: nothing to change in the theme (the store is connected in Connections, which the preview uses). `kind`: choose the home page's sections in templates/index.json for that kind of store, and their default words and settings. `colours`: set the colour schemes in config/settings_data.json (and their defaults in config/settings_schema.json) to fit the answer, text keeping a contrast of 4.5:1 at least. `fonts`: when given, set type_header_font and type_body_font to the nearest fonts of Shopify's font library (shopify.dev's font list, handles such as `assistant_n4`); when empty, pick ones that fit the kind. Then run `shopify theme check --fail-level error`."
+	},
+	"brief": {
+		"expand": [
+			"Colours and fonts as the theme's settings (colour schemes, type_header_font, type_body_font), never in a section's markup or CSS.",
+			"The home page's sections in templates/index.json chosen for the store's kind, each with words that fit it.",
+			"Sections and templates added with the add-section and add-template guides, every text a merchant may change a setting editable in the Theme Editor.",
+			"Dawn's demo sections and presets the store does not use removed with the remove-example guide."
+		],
+		"gaps": [
+			"The theme reads the store's own products, collections, and pages, and writes none.",
+			"Every visible word through the theme's locales (`{{ 'key' | t }}`), English in locales/en.default.json.",
+			"Nothing pushed or published by the agent: publishing is the app's, with a backup of the live theme."
+		]
+	}
+}

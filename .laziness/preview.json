@@ -1,0 +1,4 @@
+{
+	"kind": "server",
+	"start": "laziness-shopify-dev --port $PORT"
+}
