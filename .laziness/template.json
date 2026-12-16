@@ -2,7 +2,12 @@
 	"name": "Shopify theme",
 	"description": "A Shopify theme from Dawn: colours, fonts, and sections set for your kind of store, previewed live on your own store's products, and published to it with a backup of the theme it replaces.",
 	"image": ".laziness/cover.png",
-	"tags": ["shopify", "theme", "liquid", "store"],
+	"tags": [
+		"shopify",
+		"theme",
+		"liquid",
+		"store"
+	],
 	"prompts": [
 		"A fashion store with big lookbook photos and a sale banner",
 		"A coffee roaster's store with subscriptions and brewing guides",
@@ -12,6 +17,7 @@
 		"A bookshop with staff picks on the home page"
 	],
 	"locale": "en",
+	"projectKind": "shopify-theme",
 	"setup": {
 		"questions": [
 			{
@@ -25,10 +31,22 @@
 				"header": "Kind of store",
 				"question": "What does the store sell? Type another kind under Other.",
 				"options": [
-					{ "label": "Fashion", "description": "Clothes, shoes, accessories" },
-					{ "label": "Food and drink", "description": "Coffee, bakery, groceries" },
-					{ "label": "Beauty", "description": "Skincare, makeup, fragrance" },
-					{ "label": "Home", "description": "Furniture, decor, kitchen" }
+					{
+						"label": "Fashion",
+						"description": "Clothes, shoes, accessories"
+					},
+					{
+						"label": "Food and drink",
+						"description": "Coffee, bakery, groceries"
+					},
+					{
+						"label": "Beauty",
+						"description": "Skincare, makeup, fragrance"
+					},
+					{
+						"label": "Home",
+						"description": "Furniture, decor, kitchen"
+					}
 				]
 			},
 			{
@@ -36,10 +54,22 @@
 				"header": "Colours",
 				"question": "Which colours fit it?",
 				"options": [
-					{ "label": "Warm", "description": "Cream, terracotta, deep brown" },
-					{ "label": "Cool", "description": "White, slate, sea blue" },
-					{ "label": "Dark", "description": "Near black with a bright accent" },
-					{ "label": "Black and white", "description": "Plain, with one accent at most" }
+					{
+						"label": "Warm",
+						"description": "Cream, terracotta, deep brown"
+					},
+					{
+						"label": "Cool",
+						"description": "White, slate, sea blue"
+					},
+					{
+						"label": "Dark",
+						"description": "Near black with a bright accent"
+					},
+					{
+						"label": "Black and white",
+						"description": "Plain, with one accent at most"
+					}
 				]
 			},
 			{
