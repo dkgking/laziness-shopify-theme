@@ -1,0 +1,100 @@
+{% comment %}
+  This section is used in the product template to render product page with
+  media, content, and add-to-cart form.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/product
+{% endcomment %}
+
+{% assign current_variant = product.selected_or_first_available_variant %}
+
+<div class="product">
+  <div class="product__images">
+    {% for image in product.images %}
+      {% render 'image', class: 'product__image', image: image, width: 1200 %}
+    {% endfor %}
+  </div>
+
+  <div class="product__info">
+    <h1>{{ product.title }}</h1>
+    <p class="product__price">{{ current_variant.price | money }}</p>
+
+    {% form 'product', product, class: 'product__form' %}
+      {% unless product.has_only_default_variant %}
+        <label for="ProductVariant-{{ section.id }}">{{ 'products.variant' | t }}</label>
+        <select id="ProductVariant-{{ section.id }}" name="id">
+          {% for variant in product.variants %}
+            <option
+              value="{{ variant.id }}"
+              {% if variant == current_variant %}
+                selected="selected"
+              {% endif %}
+              {% unless variant.available %}
+                disabled
+              {% endunless %}
+            >
+              {{ variant.title }} - {{ variant.price | money }}
+              {%- unless variant.available %} ({{ 'products.sold_out' | t }}){% endunless %}
+            </option>
+          {% endfor %}
+        </select>
+      {% else %}
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+      {% endunless %}
+
+      <label for="ProductQuantity-{{ section.id }}">{{ 'products.quantity' | t }}</label>
+      <input id="ProductQuantity-{{ section.id }}" type="number" name="quantity" min="1" value="1">
+
+      {% if current_variant.available %}
+        <button type="submit">{{ 'products.add_to_cart' | t }}</button>
+        {{ form | payment_button }}
+      {% else %}
+        <button type="submit" disabled>{{ 'products.sold_out' | t }}</button>
+      {% endif %}
+    {% endform %}
+
+    <div class="product__description">{{ product.description }}</div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .product {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .product__images {
+    display: grid;
+    gap: 1rem;
+  }
+  .product__image img {
+    border-radius: var(--style-border-radius-cards);
+    background-color: var(--color-muted);
+  }
+  .product__price {
+    font-size: 1.25rem;
+  }
+  .product__form {
+    display: grid;
+    gap: 0.5rem;
+    max-width: 24rem;
+    margin-block: 1.5rem;
+  }
+  .product__form label {
+    font-size: 0.875rem;
+    color: var(--color-subtle);
+  }
+  .product__form button {
+    margin-top: 0.5rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.product",
+  "settings": [],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

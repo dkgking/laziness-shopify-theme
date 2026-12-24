@@ -6,7 +6,7 @@ description: Add a JSON template (templates/<type>.<name>.json) for another layo
 # Add a template
 
 1. Copy the closest template: `templates/page.json` to `templates/page.<name>.json`, `templates/product.json` to `templates/product.<name>.json`, and so on.
-2. Change its `sections` and `order`: Dawn's sections, or ones added with `add-section`. Each section's `type` is its file name in `sections/`.
+2. Change its `sections` and `order`: the theme's sections, or ones added with `add-section`. Each section's `type` is its file name in `sections/`.
 3. The merchant picks it per page in the admin (Theme template). Say so in your answer: the preview shows it on a page, product, or collection only once one uses it.
 4. `shopify theme check --fail-level error`.
 

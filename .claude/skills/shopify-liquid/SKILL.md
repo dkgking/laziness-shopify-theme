@@ -11,7 +11,17 @@ Write theme code consistent with the key principles and the theme's architecture
 
 Run `shopify theme check --output json` (or `--fail-level error` for a pass or fail) over the theme: it checks Liquid, the `{% schema %}` JSON against Shopify's schemas, translations, and assets. Fix every error it reports before you end. It replaces the validation steps of the toolkit this guide comes from (`NOTICE.md`).
 
-This theme is Dawn: where Dawn already has a way (its sections in `sections/`, snippets, CSS variables, `component-*.css`), follow it over the generic examples here. Dawn has no `blocks/` folder; theme blocks are for new sections that need nested blocks.
+This theme is built on Shopify's Skeleton theme: plain sections, one `assets/critical.css` for every page, the CSS variables of `snippets/css-variables.liquid`, and theme blocks in `blocks/` (`group`, `text`). Follow those over the generic examples here.
+
+## Recipes
+
+Tested code for what a store often asks and the theme leaves out; read the recipe before writing any of it:
+
+| Feature | Recipe |
+| --- | --- |
+| A cart drawer (add without leaving the page, change, remove, Shopify's sold-out message) | `recipes/cart-drawer.md` |
+| Filters and sort on a collection (or the search page) | `recipes/filters-and-sort.md` |
+| Search suggestions as you type in the header | `recipes/predictive-search.md` |
 
 ## Theme Architecture
 
@@ -35,21 +45,21 @@ This theme is Dawn: where Dawn already has a way (its sections in `sections/`, s
 
 - `.liquid` files for reusable modules customizable by merchants
 - Can include blocks for merchant-managed content
-- Must include `{% schema %}` tag for theme editor settings (validate JSON using `schemas/section.json`)
+- Must include `{% schema %}` tag for theme editor settings (`shopify theme check` validates it)
 - Use `{{ block.shopify_attributes }}` on block wrapper elements for theme editor drag-and-drop
 
 #### `blocks`
 
 - `.liquid` files for reusable small components (don't need full-width)
 - Can include nested blocks via `{% content_for 'blocks' %}`
-- Must include `{% schema %}` tag (validate JSON using `schemas/theme_block.json`)
+- Must include `{% schema %}` tag (`shopify theme check` validates it)
 - Must have `{% doc %}` tag when statically rendered via `{% content_for 'block', id: '42', type: 'block_name' %}`
 
 #### `snippets`
 
 - Reusable code fragments rendered via `{% render 'snippet', param: value %}`
 - Accept parameters for dynamic behavior
-- Must have the `{% doc %}` tag as the header
+- A new snippet starts with a `{% doc %}` tag naming its parameters (the theme's `css-variables` and `meta-tags` take none and have no such header)
 
 #### `layout`
 
@@ -58,13 +68,13 @@ This theme is Dawn: where Dawn already has a way (its sections in `sections/`, s
 
 #### `config`
 
-- `config/settings_schema.json`: defines global theme settings (validate using `schemas/theme_settings.json`)
+- `config/settings_schema.json`: defines global theme settings
 - `config/settings_data.json`: holds data for those settings
 
 #### `locales`
 
 - Translation files by language code (e.g., `en.default.json`, `fr.json`)
-- Access via `{{ 'key' | t }}` filter (validate using `schemas/translations.json`)
+- Access via `{{ 'key' | t }}` filter
 
 #### `templates`
 

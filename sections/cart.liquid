@@ -1,0 +1,109 @@
+{% comment %}
+  This section is used in the cart template to render /cart page with an
+  overview of the items in customer's cart.
+
+  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
+{% endcomment %}
+
+<h1>{{ 'cart.title' | t }}</h1>
+
+{% if cart.item_count == 0 %}
+  <div class="card cart-empty">
+    <p>{{ 'cart.empty' | t }}</p>
+    <a class="button" href="{{ routes.all_products_collection_url }}">{{ '404.back_to_shopping' | t }}</a>
+  </div>
+{% else %}
+  <form action="{{ routes.cart_url }}" method="post" class="cart">
+    <ul class="cart__items" role="list">
+      {% for item in cart.items %}
+        <li class="cart__item">
+          {% if item.image %}
+            {% render 'image', class: 'cart__image', image: item.image, url: item.url, width: 200 %}
+          {% else %}
+            <span class="cart__image cart__image--none"></span>
+          {% endif %}
+          <div>
+            <p><a href="{{ item.url }}">{{ item.product.title }}</a></p>
+            {% unless item.product.has_only_default_variant %}
+              <p class="subtle">{{ item.variant.title }}</p>
+            {% endunless %}
+            <p>{{ item.final_line_price | money }}</p>
+            <a class="subtle" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+          </div>
+          <div class="cart__quantity">
+            <label class="visually-hidden" for="CartQuantity-{{ forloop.index }}">{{ 'products.quantity' | t }}</label>
+            <input id="CartQuantity-{{ forloop.index }}" type="number" name="updates[]" min="0" value="{{ item.quantity }}">
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+
+    <div class="cart__footer">
+      <p class="cart__total">{{ 'cart.subtotal' | t }} <strong>{{ cart.total_price | money }}</strong></p>
+      <div class="cart__buttons">
+        <button type="submit" class="button--quiet">{{ 'cart.update' | t }}</button>
+        <button type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+      </div>
+    </div>
+  </form>
+{% endif %}
+
+{% stylesheet %}
+  .cart-empty {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+  .cart__items {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid var(--color-border);
+  }
+  .cart__item {
+    display: grid;
+    grid-template-columns: 5rem 1fr auto;
+    gap: 1rem;
+    align-items: start;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .cart__item p {
+    margin: 0 0 0.25rem;
+  }
+  .cart__image--none {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: var(--style-border-radius-inputs);
+    background-color: var(--color-muted);
+  }
+  .cart__image img {
+    border-radius: var(--style-border-radius-inputs);
+    background-color: var(--color-muted);
+  }
+  .cart__quantity input {
+    width: 5rem;
+  }
+  .cart__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .cart__total {
+    margin: 0;
+  }
+  .cart__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.cart",
+  "settings": []
+}
+{% endschema %}

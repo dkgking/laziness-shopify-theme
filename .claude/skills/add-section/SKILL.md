@@ -1,44 +1,50 @@
 ---
 name: add-section
-description: Add a section to the theme (sections/<name>.liquid with its CSS, schema, settings, blocks, presets, and translations) and place it on a template. Use when the store needs a part of a page Dawn's sections do not give, such as opening hours, a size guide, or a brewing guide.
+description: Add a section to the theme (sections/<name>.liquid with its styles, schema, settings, blocks, presets, and translations) and place it on a template. Use for the home page's sections and for any part of a page the theme's sections do not give, such as a banner, featured products, opening hours, or a size guide.
 ---
 
 # Add a section
 
-First look for a Dawn section that does it with other settings (`rich-text`, `image-with-text`, `multicolumn`, `collapsible-content`, `featured-collection`, `collage`): a section added to a template with new settings is less code to keep.
-
-1. `sections/<name>.liquid`, from the closest Dawn section:
+1. `sections/<name>.liquid`:
 
    ```liquid
-   {{ '<name>.css' | asset_url | stylesheet_tag }}
-
-   <div class="color-{{ section.settings.color_scheme }} gradient">
-     <div class="page-width section-{{ section.id }}-padding">
-       <h2 class="h2">{{ section.settings.heading }}</h2>
+   <div class="opening-hours">
+     <h2>{{ section.settings.heading }}</h2>
+     <ul role="list">
        {%- for block in section.blocks -%}
-         <div {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+         <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
        {%- endfor -%}
-     </div>
+     </ul>
    </div>
+
+   {% stylesheet %}
+     .opening-hours ul {
+       list-style: none;
+       padding: 0;
+       display: grid;
+       gap: 0.5rem;
+       color: var(--color-subtle);
+     }
+   {% endstylesheet %}
 
    {% schema %}
    {
-     "name": "t:sections.<name>.name",
+     "name": "t:sections.opening_hours.name",
      "settings": [
-       { "type": "text", "id": "heading", "label": "t:sections.<name>.settings.heading.label", "default": "Opening hours" },
-       { "type": "color_scheme", "id": "color_scheme", "label": "t:sections.all.colors.label", "default": "scheme-1" }
+       { "type": "text", "id": "heading", "label": "t:sections.opening_hours.settings.heading", "default": "Opening hours" }
      ],
      "blocks": [
-       { "type": "row", "name": "t:sections.<name>.blocks.row.name", "settings": [
-         { "type": "text", "id": "text", "label": "t:sections.<name>.blocks.row.settings.text.label", "default": "Mon–Fri 7:00–18:00" }
+       { "type": "row", "name": "t:sections.opening_hours.blocks.row", "settings": [
+         { "type": "text", "id": "text", "label": "t:sections.opening_hours.settings.text", "default": "Mon–Fri 7:00–18:00" }
        ] }
      ],
-     "presets": [{ "name": "t:sections.<name>.presets.name" }]
+     "presets": [{ "name": "t:sections.opening_hours.name" }]
    }
    {% endschema %}
    ```
 
-2. `assets/<name>.css`: styles scoped to the section's classes, using Dawn's variables.
+   The section sits in the page's width by itself (every `.shopify-section` is the page grid); give its outer element `class="... full-width"` to span the window, as a banner does. Colours are the theme's variables (`var(--color-card)`, `var(--color-primary)`), buttons `class="button"` or `button--quiet`, boxes `class="card"`.
+2. A section showing products reads them from a `collection` or `product_list` setting (`section.settings.collection.products`), with `limit:` in its `for`; pictures through `{% render 'image', image: product.featured_image, url: product.url, width: 600 %}`. With nothing chosen yet it shows the store's first products (`collections.all.products`), never invented ones.
 3. The labels in `locales/en.default.schema.json` under `sections.<name>`; fixed words (not settings) in `locales/en.default.json`.
 4. Place it: in `templates/<page>.json`, add it to `sections` with its settings and list its key in `order`.
 5. `shopify theme check --fail-level error`.

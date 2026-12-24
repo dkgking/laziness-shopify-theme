@@ -1,0 +1,56 @@
+{% comment %}
+  The theme's tokens as CSS variables, from the theme settings (Theme Editor →
+  Theme settings). Sections use the variables, never raw colors.
+{% endcomment %}
+{% style %}
+  {% # Loads all font variations with display: swap (nothing for a system font) %}
+  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+
+  :root {
+    color-scheme: {% if settings.dark_mode %}light dark{% else %}light{% endif %};
+    {%- if settings.type_primary_font.family != blank %}
+      --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families | default: 'sans-serif' }};
+    {%- else %}
+      --font-primary--family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+    {%- endif %}
+    --font-primary--style: {{ settings.type_primary_font.style }};
+    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --icon-stroke-width: 1.5;
+    --page-width: {{ settings.max_page_width }};
+    --page-margin: {{ settings.min_page_margin }}px;
+    --style-border-radius-cards: {{ settings.card_corner_radius }}px;
+    --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    --color-background: {{ settings.background_color }};
+    --color-foreground: {{ settings.foreground_color }};
+    --color-card: {{ settings.card_color }};
+    --color-muted: {{ settings.muted_color }};
+    --color-subtle: {{ settings.subtle_color }};
+    --color-border: {{ settings.border_color }};
+    --color-field-border: {{ settings.field_border_color }};
+    --color-primary: {{ settings.primary_color }};
+    --color-primary-foreground: {{ settings.primary_foreground_color }};
+    --color-primary-strong: {{ settings.primary_strong_color }};
+    --color-danger: {{ settings.danger_color }};
+  }
+
+  {% if settings.dark_mode %}
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-background: {{ settings.dark_background_color }};
+        --color-foreground: {{ settings.dark_foreground_color }};
+        --color-card: {{ settings.dark_card_color }};
+        --color-muted: {{ settings.dark_muted_color }};
+        --color-subtle: {{ settings.dark_subtle_color }};
+        --color-border: {{ settings.dark_border_color }};
+        --color-field-border: {{ settings.dark_field_border_color }};
+        --color-primary: {{ settings.dark_primary_color }};
+        --color-primary-foreground: {{ settings.dark_primary_foreground_color }};
+        --color-primary-strong: {{ settings.dark_primary_strong_color }};
+        --color-danger: {{ settings.dark_danger_color }};
+      }
+    }
+  {% endif %}
+{% endstyle %}

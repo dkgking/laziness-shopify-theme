@@ -1,6 +1,6 @@
 {
 	"name": "Shopify theme",
-	"description": "A Shopify theme from Dawn: colours, fonts, and sections set for your kind of store, previewed live on your own store's products, and published to it with a backup of the theme it replaces.",
+	"description": "A Shopify theme in Laziness's look, from Shopify's Skeleton: every page type, light and dark colours as theme settings, and one starter page the agent replaces with your home page. Previewed live on your own store's products, and published to it with a backup of the theme it replaces.",
 	"image": ".laziness/cover.png",
 	"tags": [
 		"shopify",
@@ -79,17 +79,17 @@
 				"optional": true
 			}
 		],
-		"instructions": "`store`: nothing to change in the theme (the store is connected in Connections, which the preview uses). `kind`: choose the home page's sections in templates/index.json for that kind of store, and their default words and settings. `colours`: set the colour schemes in config/settings_data.json (and their defaults in config/settings_schema.json) to fit the answer, text keeping a contrast of 4.5:1 at least. `fonts`: when given, set type_header_font and type_body_font to the nearest fonts of Shopify's font library (shopify.dev's font list, handles such as `assistant_n4`); when empty, pick ones that fit the kind. Then run `shopify theme check --fail-level error`."
+		"instructions": "`store`: nothing to change in the theme (the store is connected in Connections, which the preview uses). `kind`: plan the home page's sections in templates/index.json for that kind of store (they replace the starter section), and their default words and settings. `colours`: set the colour settings' defaults in config/settings_schema.json, light and dark (the `dark_` ones), to fit the answer, text keeping a contrast of 4.5:1 at least in both; when config/settings_data.json holds values for them, change those too. `fonts`: when given, set type_primary_font's default to the nearest font of Shopify's font library (shopify.dev's font list, handles such as `work_sans_n4`), and add a second font_picker for headings when the answer names two; when empty, keep the system font (`sans_serif_n4`) or pick one that fits the kind. Then run `sh .laziness/check-starter.sh` and `shopify theme check --fail-level error`."
 	},
 	"brief": {
 		"expand": [
-			"Colours and fonts as the theme's settings (colour schemes, type_header_font, type_body_font), never in a section's markup or CSS.",
-			"The home page's sections in templates/index.json chosen for the store's kind, each with words that fit it.",
-			"Sections and templates added with the add-section and add-template guides, every text a merchant may change a setting editable in the Theme Editor.",
-			"Dawn's demo sections and presets the store does not use removed with the remove-example guide."
+			"The starter replaced: templates/index.json given sections made for the store's kind, and sections/starter.liquid deleted with its words, so .laziness/check-starter.sh passes.",
+			"Colours and the font as the theme's settings, light and dark, read through the CSS variables of snippets/css-variables.liquid; never raw colours in a section.",
+			"The header, footer, and every page type's section restyled to the store's look; sections and templates added with the add-section and add-template guides, every text a merchant may change a setting.",
+			"A cart drawer, filters and sort, or search suggestions from the shopify-liquid recipes when the store needs them."
 		],
 		"gaps": [
-			"The theme reads the store's own products, collections, and pages, and writes none.",
+			"The theme reads the store's own products, collections, menus, and pages, and writes none.",
 			"Every visible word through the theme's locales (`{{ 'key' | t }}`), English in locales/en.default.json.",
 			"Nothing pushed or published by the agent: publishing is the app's, with a backup of the live theme."
 		]

@@ -1,0 +1,130 @@
+{% comment %}
+  laziness:starter — the template's starter page, the home page's only section
+  (templates/index.json). Replace it in the first round with the store's own
+  home page sections, and delete this file (see AGENTS.md).
+{% endcomment %}
+
+<div class="starter" data-starter>
+  <div class="starter__mark" aria-hidden="true">{{ 'icon-laziness.svg' | inline_asset_content }}</div>
+  <h1>
+    {{ 'starter.title' | t }}
+    <span class="subtle">{{ 'starter.ask' | t }}</span>
+  </h1>
+  <p class="starter__lead subtle">{{ 'starter.lead' | t }}</p>
+
+  {% if collections.all.products_count > 0 %}
+    <div class="card starter__products">
+      <h2>{{ 'starter.products_title' | t }}</h2>
+      <ul class="starter__grid" role="list">
+        {% for product in collections.all.products limit: 4 %}
+          <li>
+            <a href="{{ product.url }}">
+              {% if product.featured_image %}
+                {% render 'image', image: product.featured_image, width: 400, class: 'starter__image' %}
+              {% endif %}
+              <span>{{ product.title }}</span>
+              <span class="subtle">{{ product.price | money }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  <div class="card">
+    <h2>{{ 'starter.pages_title' | t }}</h2>
+    <ul class="starter__pages" role="list">
+      <li><span>{{ 'starter.pages.home' | t }}</span><span class="subtle">index.json</span></li>
+      <li><span>{{ 'starter.pages.collection' | t }}</span><span class="subtle">collection.json</span></li>
+      <li><span>{{ 'starter.pages.product' | t }}</span><span class="subtle">product.json</span></li>
+      <li><span>{{ 'starter.pages.cart' | t }}</span><span class="subtle">cart.json</span></li>
+      <li><span>{{ 'starter.pages.search' | t }}</span><span class="subtle">search.json</span></li>
+      <li><span>{{ 'starter.pages.page' | t }}</span><span class="subtle">page.json</span></li>
+      <li><span>{{ 'starter.pages.blog' | t }}</span><span class="subtle">blog.json</span></li>
+      <li><span>{{ 'starter.pages.not_found' | t }}</span><span class="subtle">404.json</span></li>
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .starter {
+    max-width: 42rem;
+    margin-inline: auto;
+    padding-block: 2rem;
+    display: grid;
+    gap: 1.5rem;
+    text-align: center;
+  }
+  .starter__mark {
+    width: 3.5rem;
+    height: 3.5rem;
+    margin-inline: auto;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+  .starter__mark svg {
+    width: 2rem;
+    height: 2rem;
+  }
+  .starter h1 {
+    margin: 0;
+  }
+  .starter__lead {
+    font-size: 1.125rem;
+    margin: 0;
+  }
+  .starter .card {
+    text-align: start;
+  }
+  .starter h2 {
+    font-size: 1rem;
+  }
+  .starter__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 1rem;
+  }
+  .starter__grid a {
+    display: grid;
+    gap: 0.25rem;
+    color: var(--color-foreground);
+    text-decoration: none;
+    font-size: 0.875rem;
+  }
+  .starter__image img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--style-border-radius-inputs);
+    background-color: var(--color-muted);
+  }
+  .starter__pages {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+  .starter__pages li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--style-border-radius-inputs);
+    background-color: var(--color-background);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.starter",
+  "settings": []
+}
+{% endschema %}
