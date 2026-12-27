@@ -46,9 +46,9 @@ The footer's "Made with Laziness" line is the footer section's `made_with_lazine
 
 - Work in `/workspace`, on this one theme. Never start a second theme beside it, and never start it over.
 - Never commit, push, or change git history: Studio records each round itself.
-- **The preview is already running** once a store is connected: `.laziness/preview.json` runs `shopify theme dev` on a hidden development theme of the user's store, with its real products, and reloads as you save. Without a connected store there is no preview; the checks still run.
+- **The preview is already running**: `.laziness/preview.json` runs `laziness-shopify-dev`. Once a store is connected, it runs `shopify theme dev` on a hidden development theme of the user's store, with its real products, and reloads as you save. Without one, it shows the theme over **sample products** (a stand-in storefront, labelled so in Studio): the pack of `.laziness/sample/kind` (fashion, coffee, skincare, furniture, bakery, books), or the store's own `.laziness/sample/catalog.json` (the `add-sample-products` guide). The stand-in is close to Shopify, not Shopify: checkout, customer accounts, discounts, and markets are not there.
 - **Never run `shopify theme push`, `publish`, `delete`, `rename`, `share`, or `pull`**, and never `shopify auth`: the store's theme is changed only by the app's Publish, which keeps a backup. Never start `shopify theme dev` yourself.
-- **Before you say a change is done**, run `sh .laziness/check-starter.sh` and `shopify theme check --fail-level error` once, at the end, and fix what they report.
+- **Before you say a change is done**, run `sh .laziness/check-starter.sh`, `shopify theme check --fail-level error`, and `laziness-shopify-check` once, at the end, and fix what they report.
 - Never open a browser (Playwright, Chromium) to look at the store: Studio shows the preview and tells you what failed on the page.
 - `/workspace/.cache` holds caches: never edit, format, search, or delete it.
 
@@ -59,6 +59,7 @@ The footer's "Made with Laziness" line is the footer section's `made_with_lazine
 | Check the theme (Liquid, JSON, schemas, translations) | `shopify theme check --fail-level error` |
 | Check that the starter page is gone | `sh .laziness/check-starter.sh` |
 | The same, as JSON | `shopify theme check --output json` |
+| Check the setting values, and render every page type over the sample products (Liquid errors, missing translations, filters the stand-in lacks) | `laziness-shopify-check` |
 | Check that a JSON file parses | `jq empty config/settings_schema.json` (`settings_data.json`, `templates/*.json`, and the section groups start with Shopify's comment block, which `jq` refuses: theme check reads them) |
 
 ## Layout
@@ -74,7 +75,7 @@ locales/en.default.json    # every visible word, English
 locales/en.default.schema.json  # the Theme Editor's labels
 assets/                    # critical.css, icons, scripts
 blocks/                    # theme blocks (group, text) for sections that nest blocks
-.laziness/                 # Web Studio: preview, template card, starter check
+.laziness/                 # Web Studio: preview, template card, starter check, sample products (sample/)
 ```
 
 ## Rules
@@ -98,4 +99,5 @@ Step-by-step guides in `.claude/skills/` (also at `.agents/skills/`, the same fo
 | Search suggestions as you type | `.claude/skills/shopify-liquid/recipes/predictive-search.md` |
 | A section | `.claude/skills/add-section/SKILL.md` |
 | A template (a page type, or another layout of one) | `.claude/skills/add-template/SKILL.md` |
+| The sample products the preview shows (a pack, or the store's own) | `.claude/skills/add-sample-products/SKILL.md` |
 | Review the store's HTML and CSS (accessibility, forms, focus, motion) | `.claude/skills/web-design-guidelines/SKILL.md` |

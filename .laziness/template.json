@@ -1,6 +1,6 @@
 {
 	"name": "Shopify theme",
-	"description": "A Shopify theme in Laziness's look, from Shopify's Skeleton: every page type, light and dark colours as theme settings, and one starter page the agent replaces with your home page. Previewed live on your own store's products, and published to it with a backup of the theme it replaces.",
+	"description": "A Shopify theme in Laziness's look, from Shopify's Skeleton: every page type, light and dark colours as theme settings, and one starter page the agent replaces with your home page. Previewed over sample products for your kind of store, or live on your own store's products once it is connected, and published to it with a backup of the theme it replaces.",
 	"image": ".laziness/cover.png",
 	"tags": [
 		"shopify",
@@ -79,17 +79,18 @@
 				"optional": true
 			}
 		],
-		"instructions": "`store`: nothing to change in the theme (the store is connected in Connections, which the preview uses). `kind`: plan the home page's sections in templates/index.json for that kind of store (they replace the starter section), and their default words and settings. `colours`: set the colour settings' defaults in config/settings_schema.json, light and dark (the `dark_` ones), to fit the answer, text keeping a contrast of 4.5:1 at least in both; when config/settings_data.json holds values for them, change those too. `fonts`: when given, set type_primary_font's default to the nearest font of Shopify's font library (shopify.dev's font list, handles such as `work_sans_n4`), and add a second font_picker for headings when the answer names two; when empty, keep the system font (`sans_serif_n4`) or pick one that fits the kind. Then run `sh .laziness/check-starter.sh` and `shopify theme check --fail-level error`."
+		"instructions": "`store`: nothing to change in the theme (the store is connected in Connections, which the preview uses). `kind`: write the sample pack in `.laziness/sample/kind`, one of fashion, coffee, skincare, furniture, bakery, books (a typed answer or Food and drink: the nearest; Beauty: skincare; Home: furniture), or, when none is near (ceramics, bicycles), write the store's own sample products with the add-sample-products skill. Plan the home page's sections in templates/index.json for that kind of store (they replace the starter section), and their default words and settings. `colours`: set the colour settings' defaults in config/settings_schema.json, light and dark (the `dark_` ones), to fit the answer, text keeping a contrast of 4.5:1 at least in both; when config/settings_data.json holds values for them, change those too. `fonts`: when given, set type_primary_font's default to the nearest font of Shopify's font library (shopify.dev's font list, handles such as `work_sans_n4`), and add a second font_picker for headings when the answer names two; when empty, keep the system font (`sans_serif_n4`) or pick one that fits the kind. Then run `sh .laziness/check-starter.sh`, `shopify theme check --fail-level error`, and `laziness-shopify-check`."
 	},
 	"brief": {
 		"expand": [
 			"The starter replaced: templates/index.json given sections made for the store's kind, and sections/starter.liquid deleted with its words, so .laziness/check-starter.sh passes.",
 			"Colours and the font as the theme's settings, light and dark, read through the CSS variables of snippets/css-variables.liquid; never raw colours in a section.",
 			"The header, footer, and every page type's section restyled to the store's look; sections and templates added with the add-section and add-template guides, every text a merchant may change a setting.",
-			"A cart drawer, filters and sort, or search suggestions from the shopify-liquid recipes when the store needs them."
+			"A cart drawer, filters and sort, or search suggestions from the shopify-liquid recipes when the store needs them.",
+			"The preview's sample products fitting the store: the nearest pack in .laziness/sample/kind, or its own catalog in .laziness/sample/catalog.json with pictures (the add-sample-products skill)."
 		],
 		"gaps": [
-			"The theme reads the store's own products, collections, menus, and pages, and writes none.",
+			"The theme reads the store's own products, collections, menus, and pages, and writes none; the sample products stay in .laziness/sample/ and are never published.",
 			"Every visible word through the theme's locales (`{{ 'key' | t }}`), English in locales/en.default.json.",
 			"Nothing pushed or published by the agent: publishing is the app's, with a backup of the live theme."
 		]
