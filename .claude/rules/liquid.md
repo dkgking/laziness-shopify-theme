@@ -6,3 +6,4 @@
 - No parentheses or ternaries in Liquid conditions; `for` loops see at most 50 items: use `{% paginate %}` for a collection's products.
 - `{{ block.shopify_attributes }}` on each block's wrapper, so the Theme Editor can select it.
 - Scripts are files in `assets/` loaded with `defer`, no library from a CDN; a feature works without JavaScript first (a form that posts, a link), and the script improves it.
+- A dropdown is the native `<select>`: `assets/critical.css` gives it the fields' look, a thin caret, and, where the browser lets it be styled, its list. Never add a caret icon of its own, set `appearance` or a `background` on it in a section's `{% stylesheet %}`, or wrap it to draw one (the caret would be lost or doubled); a list of your own (`role="listbox"`) only when an option needs more than words, and then it works by keyboard.
