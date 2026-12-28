@@ -1,6 +1,6 @@
 {
 	"name": "Shopify theme",
-	"description": "A Shopify theme in Laziness's look, from Shopify's Skeleton: every page type, light and dark colours as theme settings, and one starter page the agent replaces with your home page. Previewed over sample products for your kind of store, or live on your own store's products once it is connected, and published to it with a backup of the theme it replaces.",
+	"description": "A Shopify theme in Laziness's look, from Shopify's Skeleton: every page type, light and dark colours as settings, and a starter page the agent replaces with your home page. Previewed over sample products, or live on your store once connected, and published with a backup of the theme it replaces.",
 	"image": ".laziness/cover.png",
 	"tags": [
 		"shopify",
